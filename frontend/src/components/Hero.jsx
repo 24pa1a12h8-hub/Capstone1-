@@ -1,96 +1,62 @@
 /**
  * Hero Section Component
- * Main landing area with headline, CTA buttons, and trust score preview.
+ * Main landing section with headline, CTA buttons, and trust score ring
  */
-
-import React from "react";
-import { ArrowRight, QrCode, BadgeCheck } from "lucide-react";
-import TrustScoreRing from "./TrustScoreRing";
+import TrustScoreRing from './TrustScoreRing';
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-br from-teal-50/60 via-white to-emerald-50/40"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="home" className="bg-gradient-to-br from-white via-teal-50/30 to-emerald-50/40">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-16 lg:py-24">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Left Content */}
-          <div className="flex-1 text-center lg:text-left animate-fade-in-up">
-            {/* Trust badge */}
-            <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 rounded-full px-4 py-1.5 mb-6">
-              <BadgeCheck className="w-4 h-4 text-teal-600" />
-              <span className="text-xs font-semibold text-teal-700 tracking-wide">
-                Trusted by 500+ Institutions
-              </span>
+          <div className="flex-1 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-50 border border-teal-200 rounded-full text-sm text-teal-700 font-medium mb-6">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              Trusted by 500+ Institutions
             </div>
 
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight">
-              We Don&apos;t Just Verify
-              <br />
-              Certificates{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-500">
-                We Verify Trust
-              </span>
+            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 leading-tight mb-6">
+              We Don&apos;t Just Verify Certificates{' '}
+              <span className="text-teal-600">We Verify Trust</span>
             </h1>
 
-            <p className="mt-6 text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Instant digital verification using trust-based scoring. Protect
-              institutions, employers, and students from certificate fraud.
+            <p className="text-lg lg:text-xl text-gray-600 mb-8 max-w-xl mx-auto lg:mx-0">
+              Instant digital verification using trust-based scoring. Protect your organization from fraudulent credentials with AI-powered analysis.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
                 href="#verify"
-                className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-all shadow-lg shadow-teal-200 hover:shadow-teal-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-teal-600 text-white font-semibold rounded-xl hover:bg-teal-700 transition-all duration-200 shadow-lg shadow-teal-600/25 hover:shadow-xl hover:shadow-teal-600/30"
               >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
                 Start Verifying
-                <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="#verify"
-                className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-700 font-semibold px-7 py-3.5 rounded-xl border border-gray-200 transition-all hover:border-teal-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-teal-700 font-semibold rounded-xl border-2 border-teal-200 hover:border-teal-300 hover:bg-teal-50 transition-all duration-200"
               >
-                <QrCode className="w-4 h-4 text-teal-600" />
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                </svg>
                 Scan QR Code
               </a>
             </div>
-
-            {/* Stats row */}
-            <div className="mt-10 flex items-center gap-8 justify-center lg:justify-start">
-              <div>
-                <p className="text-2xl font-bold text-gray-900">10K+</p>
-                <p className="text-xs text-gray-500">Verified Certificates</p>
-              </div>
-              <div className="h-8 w-px bg-gray-200" />
-              <div>
-                <p className="text-2xl font-bold text-gray-900">99.2%</p>
-                <p className="text-xs text-gray-500">Accuracy Rate</p>
-              </div>
-              <div className="h-8 w-px bg-gray-200" />
-              <div>
-                <p className="text-2xl font-bold text-gray-900">&lt;3s</p>
-                <p className="text-xs text-gray-500">Avg. Verification</p>
-              </div>
-            </div>
           </div>
 
-          {/* Right Content - Trust Score Ring */}
-          <div className="flex-shrink-0 animate-fade-in-up">
+          {/* Right - Trust Score Ring */}
+          <div className="flex-shrink-0">
             <div className="relative">
-              {/* Decorative background rings */}
-              <div className="absolute -inset-8 bg-gradient-to-br from-teal-100/50 to-emerald-100/30 rounded-full blur-2xl" />
-              <div className="relative bg-white rounded-3xl shadow-xl shadow-teal-100 border border-teal-100/50 p-10">
+              {/* Decorative background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-teal-100 to-emerald-100 rounded-full blur-3xl opacity-40 scale-110" />
+              <div className="relative bg-white rounded-3xl shadow-xl shadow-gray-200/50 p-10 border border-gray-100">
                 <TrustScoreRing score={94} size={200} strokeWidth={14} />
-                <div className="mt-4 text-center">
-                  <p className="text-sm font-semibold text-teal-700">
-                    Highly Trusted
-                  </p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    CERT-2024-001
-                  </p>
-                </div>
+                <p className="text-center text-sm text-gray-500 mt-4 font-medium">Trust Score</p>
               </div>
             </div>
           </div>

@@ -1,50 +1,35 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* Global Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+/* TrustChain+ Custom Styles */
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8fffe;
-  color: #1a1a2e;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+  background: #f8fffe;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f0fdfa;
+  background: #f1f1f1;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #99f6e4;
+  background: #0d9488;
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #14b8a6;
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }
 
-/* Trust Score Ring animation */
-@keyframes scoreRingFill {
+/* Trust score ring animation */
+@keyframes scoreReveal {
   from {
-    stroke-dashoffset: 440;
+    stroke-dashoffset: 283;
   }
 }
 
@@ -65,17 +50,11 @@ html {
 }
 
 /* Pulse animation for loading */
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.9);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.3);
-    opacity: 0;
-  }
+@keyframes pulse-custom {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
-.animate-pulse-ring {
-  animation: pulse-ring 1.5s ease-out infinite;
+.animate-pulse-custom {
+  animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
